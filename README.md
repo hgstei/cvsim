@@ -19,7 +19,7 @@ This package implements a 1-D explicit finite-difference scheme for the
 corresponding diffusion–reaction problem.  At each time step the Butler–Volmer
 expression determines the electron-transfer rate at the surface, while Fick's
 second law propagates the concentration profile into solution.  An optional
-passivation model attenuates the current through a growing oxide film using a
+passivation model attenuates the current through a growing film using a
 WKB tunneling factor, with the film thickness growing proportionally to the
 accumulated charge density.
 
@@ -98,6 +98,21 @@ eta, J = simulate_cv(params)
 | `passivation` | — | 0 = none (default), 1 = WKB tunneling model |
 | `v0` | eV | Tunneling barrier height (V_B − ΔE) |
 | `chargeDens_init` | C/cm² | Initial charge density |
+
+## Background and novelty
+
+The simulation framework was originally published in:
+
+> H.-G. Steinrück, *J. Chem. Phys.* **154**, 174703 (2021).  
+> DOI: [10.1063/5.0049591](https://doi.org/10.1063/5.0049591)
+
+The key novelty of **cvsim** compared to other CV simulation tools is the
+passivation scenario: a dynamically evolving tunneling barrier arising from a
+homogeneous single-phase insulating film. The WKB tunneling probability is
+evaluated at each time step using the instantaneous film thickness, which grows
+proportionally to the accumulated charge density — making it possible to
+simulate how passivation progressively suppresses faradaic current during a
+potential sweep.
 
 ## Author
 
