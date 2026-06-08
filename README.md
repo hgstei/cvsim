@@ -116,6 +116,6 @@ potential sweep.
 
 ## Author
 
-Hans-Georg Steinrück — hansgeorgsteinrueck@gmail.com
+Hans-Georg Steinrück
 
 Based on the simulation framework by [Peter Attia](https://petermattia.com/cyclic_voltammetry_simulation/).
